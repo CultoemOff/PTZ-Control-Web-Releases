@@ -1,151 +1,112 @@
-# PTZ Control Web — by Culto em Off
+# PTZ Control Web
 
-**PTZ Control Web – Controlador gratuito de cámaras PTZ para OBS, vMix y SPresenter**
+**Control gratuito de cámaras PTZ desde el navegador.** Hecho por [Culto em Off](https://www.cultoemoff.com.br) para iglesias, transmisiones y producciones en vivo.
 
-[Português](README.md) · [English](README.en.md) · [Español](README.es.md)
+[English](README.md) · [Português](README.pt-BR.md) · [Español](README.es.md)
 
-[⬇️ Descargar para Windows](https://github.com/CultoemOff/PTZ-Control-Web-Releases/releases/latest)
+**[⬇️ Descargar para Windows y macOS](https://github.com/CultoemOff/PTZ-Control-Web-Releases/releases/latest)**
 
-Controla cámaras PTZ directamente desde el navegador, dentro de tu software de producción o como panel independiente.
+![PTZ Control Web en diseño horizontal: cámaras, controles PTZ y presets](https://raw.githubusercontent.com/CultoemOff/PTZ-Control-Web/main/docs/screenshots/horizontal-es.webp)
 
-**PTZ Control Web — by Culto em Off** es una interfaz web local para el control de cámaras PTZ. Fue diseñada para iglesias, transmisiones en vivo, producciones audiovisuales y equipos que necesitan un controlador simple y compacto.
+## Dónde usarlo
 
-La aplicación se ejecuta localmente en Windows y su interfaz se abre en el navegador. También puede agregarse directamente a **OBS Studio como Custom Browser Dock**.
+- **OBS Studio** — como panel acoplable (*Docks → Custom Browser Docks*) con la dirección `http://127.0.0.1:8765/obs`.
+- **Directamente en el navegador** — abre la misma dirección.
+- **Otros programas** compatibles con fuente de navegador.
 
-## 📥 Descarga
+## Funciones
 
-Descarga siempre la versión más reciente desde:
+- **Pan, Tilt, Zoom, Enfoque y Home**, con velocidad ajustable y enfoque automático activado por defecto.
+- **Presets con nombre** — clic para llamar, clic derecho para guardar, teclas 1–0 como atajo; el último llamado queda resaltado hasta que la cámara se mueva.
+- **Hasta 8 cámaras**, con indicador de cámara en línea.
+- **Protocolos:** VISCA over IP (UDP/TCP), VISCA Serie, ONVIF y **USB (UVC)** — OBSBOT Tiny 2 y otras webcams PTZ.
+- **Búsqueda de cámaras** en la red (ONVIF).
+- **Seguimiento automático (beta):** el programa encuentra a la persona en la imagen de OBS y mueve la cámara para mantenerla en el encuadre, con cualquier cámara. Un clic en la persona elige a quién seguir; la tecla T o L3 del control lo activa y desactiva.
+- **Control de videojuegos USB** para mover, hacer zoom, enfocar, llamar presets y cambiar de cámara; un icono arriba indica cuando está conectado.
+- **OBS Studio:** atajos de teclado con el nombre de cada cámara y de cada preset, cambio automático de cámara según la escena (en el Modo Estudio, la cámara de la Vista previa, aunque esté al aire) e indicación PGM/PVW.
+- **Plugins para Elgato Stream Deck y Ulanzi Deck (D200)**, instalados con un clic en Configuración: presets con nombre, movimiento, zoom, enfoque, home y cambio de cámara.
+- **Control desde el móvil**, en la misma red: lee el código QR en Configuración → General → Acceso desde el móvil y usa el joystick, el zoom, los presets y el cambio de cámara. Contraseña opcional; desactivado por defecto.
+- **Bitfocus Companion** por HTTP.
+- **Copia de seguridad** de cámaras, presets y configuración en un archivo guardado donde elijas, y restauración de la misma forma.
+- **Actualización desde el propio programa** (Acerca de → Buscar actualizaciones).
+- Portugués, inglés, español, francés y alemán · tema claro y oscuro · diseño horizontal o vertical · modo compacto automático dentro de OBS.
 
-https://github.com/CultoemOff/PTZ-Control-Web-Releases/releases/latest
+<p align="center">
+  <img src="https://raw.githubusercontent.com/CultoemOff/PTZ-Control-Web/main/docs/screenshots/gamepad-obsbot.webp" width="330" alt="Control de videojuegos USB moviendo una OBSBOT Tiny 2">
+  &nbsp;
+  <img src="https://raw.githubusercontent.com/CultoemOff/PTZ-Control-Web/main/docs/screenshots/vertical-es.webp" width="290" alt="Diseño vertical, tema claro">
+</p>
 
-En **Assets**, descarga:
+<p align="center">
+  <img src="https://raw.githubusercontent.com/CultoemOff/PTZ-Control-Web/main/docs/screenshots/cameras-es.webp" width="640" alt="Registro de cámaras con búsqueda en la red">
+</p>
 
-- `PTZ-Control-Web-Setup.exe`
-- `SHA256SUMS.txt` — hash SHA-256 para verificar la integridad del instalador.
+<p align="center">
+  <img src="https://raw.githubusercontent.com/CultoemOff/PTZ-Control-Web/main/docs/screenshots/tracking-panel-es.webp" width="420" alt="Panel de seguimiento: el marco verde muestra a la persona que la cámara está siguiendo">
+  &nbsp;
+  <img src="https://raw.githubusercontent.com/CultoemOff/PTZ-Control-Web/main/docs/screenshots/remote-phone-frame-es.webp" width="210" alt="Control desde el móvil: joystick, zoom, presets y cambio de cámara">
+</p>
 
-## 🖥️ Instalación
+## Compatibilidad
 
-1. Descarga `PTZ-Control-Web-Setup.exe`.
-2. Ejecuta el instalador.
-3. Completa la instalación normalmente.
-4. PTZ Control Web quedará configurado para iniciarse con Windows.
-5. Se creará un acceso directo **PTZ Control Web** para abrir el panel en el navegador.
+| | |
+|---|---|
+| **Windows** | 10 y 11 (64 bits) |
+| **macOS** | 13.5 o posterior, Apple silicon e Intel |
+| **OBS Studio** | 33 o superior (panel y plugin de atajos) |
+| **Elgato Stream Deck** | app 6.5 o superior; todos los modelos con teclas (Mini, MK.2, XL, Neo, +) |
+| **Ulanzi Deck** | D200, con Ulanzi Studio 3.0.11 o superior |
+| **Cámaras** | VISCA over IP (UDP/TCP), VISCA Serie (RS-232/RS-422 o adaptador USB, hasta 7 cámaras en cadena), ONVIF y USB (UVC) |
 
-El servidor se ejecuta localmente en el equipo y no necesita conexión a Internet para controlar cámaras de la red local.
+Los plugins de Stream Deck y Ulanzi se instalan desde **Configuración → Stream Deck y Ulanzi** y usan las cámaras configuradas en PTZ Control Web.
 
-## 🌐 Cómo abrir PTZ Control Web
+## Instalación en Windows
 
-Después de instalar, abre:
+1. Descarga y ejecuta `PTZ-Control-Web-Setup.exe` desde la [página de descargas](https://github.com/CultoemOff/PTZ-Control-Web-Releases/releases/latest). Windows pide permiso de administrador.
+2. Confirma la carpeta de plugins de OBS (la sugerida sirve para la mayoría de las instalaciones).
+3. Listo: PTZ Control Web se inicia con Windows y el acceso directo del escritorio abre el panel.
 
-`http://127.0.0.1:8765/obs`
+El programa queda en `C:\Program Files\Culto em Off\PTZ Control Web`. Cada usuario de Windows tiene sus propias cámaras, presets y ajustes: uno no cambia lo del otro.
 
-Puedes guardar esta dirección en los favoritos del navegador.
+## Instalación en macOS
 
-También puedes usar el acceso directo **PTZ Control Web** creado durante la instalación.
+1. Descarga `PTZ-Control-Web-macOS.pkg` de la [página de descargas](https://github.com/CultoemOff/PTZ-Control-Web-Releases/releases/latest) (el mismo archivo sirve para Mac con Apple silicon o Intel).
+2. Ábrelo. La primera vez, macOS avisa que no pudo verificar al desarrollador: abre **Ajustes del Sistema → Privacidad y seguridad**, haz clic en **Abrir igualmente** y vuelve a abrir el archivo.
+3. Sigue el instalador (pide la contraseña de administrador). PTZ Control Web se inicia con el Mac, y la app **PTZ Control Web** de la carpeta Aplicaciones abre el panel. Reinicia OBS para cargar los atajos.
 
-> `127.0.0.1` significa que el servidor se ejecuta en el mismo equipo. Por defecto, la interfaz no queda expuesta a otros dispositivos de la red.
+Para quitarlo: `sudo "/Applications/PTZ Control Web.app/Contents/Resources/uninstall.sh"` en Terminal. Las cámaras y los presets quedan en `~/Library/Application Support/PTZ Control Web`.
 
-## 🎥 Cómo agregarlo a OBS Studio
+Todo funciona en tu propia computadora: no se necesita internet para controlar cámaras de la red local.
 
-En OBS Studio, abre:
+## Bitfocus Companion (HTTP)
 
-**Docks → Custom Browser Docks**
+```text
+POST http://127.0.0.1:8765/api/companion/camera/1/preset/1/recall
+POST http://127.0.0.1:8765/api/companion/camera/1/move/up?speed=8
+POST http://127.0.0.1:8765/api/companion/camera/1/move/stop
+```
 
-Crea un nuevo panel usando:
+La cámara se puede indicar por número, nombre, ID o `active` (la cámara seleccionada).
 
-**Nombre:** `PTZ Control Web`
+## Desarrollo
 
-**URL:** `http://127.0.0.1:8765/obs`
+Requiere Node.js 22 o más reciente.
 
-Haz clic en **Apply / Aplicar**. El panel aparecerá dentro de OBS y podrás arrastrarlo y acoplarlo junto a los demás paneles.
+```bash
+npm install
+npm run dev     # http://127.0.0.1:8765/obs
+npm test
+npm run build:integrations   # plugins do Stream Deck e da Ulanzi
+```
 
-## 🎛️ Dónde funciona
+## Licencia
 
-- **OBS Studio** como Custom Browser Dock
-- **vMix**
-- **SPresenter**
-- navegador web
-- **Bitfocus Companion**
-- control USB/Gamepad
+PTZ Control Web es software libre: puede redistribuirse y modificarse bajo los términos de la [GNU General Public License](LICENSE), versión 2 o (a su elección) cualquier versión posterior. Copyright © 2026 Jonas Silva y Daniel Frizzatti. Los componentes de terceros conservan sus propias licencias (vea `models/NOTICE.txt`).
 
-Como el controlador funciona mediante un servidor local y una interfaz web, no depende de un plugin interno específico de OBS Studio.
+PTZ Control Web es un proyecto independiente, sin vínculo con el OBS Project.
 
-## 🎥 Funciones
+## Acerca de
 
-- Pan, Tilt y Zoom
-- movimiento diagonal
-- comando Home
-- Focus Near / Far
-- Autofocus
-- velocidad Pan/Tilt ajustable
-- presets con guardar, llamar y nombres personalizados
-- soporte para hasta **8 cámaras**
-- hasta **4 cámaras por fila**
-- interfaz en portugués, inglés, español y alemán
-- tema claro y oscuro
-- cantidad de presets configurable
-- diseño horizontal o vertical
-- opción de ocultar controles PTZ
-- control mediante Gamepad USB
-- integración HTTP con Bitfocus Companion
-- configuración guardada localmente
-- Auto Tracking en cámaras ONVIF compatibles
+Un proyecto de **Culto em Off**, creado por **Jonas Silva** (creador de Culto em Off) y **Daniel Frizzatti** (diseño y desarrollo) para compartir herramientas de audio, video y transmisión para iglesias.
 
-## 📷 Protocolos y perfiles de cámara
-
-Protocolos compatibles:
-
-- **VISCA over IP — UDP**
-- **VISCA over IP — TCP**
-- **VISCA USB / Serial**
-- **ONVIF**
-
-Perfiles de fabricante:
-
-- **Genérico**
-- **AVer**
-- **Telycam**
-- **PTZOptics**
-- **Sony**
-
-Utiliza el perfil **Genérico** para cámaras compatibles que no aparezcan en la lista.
-
-Algunas funciones, como **Auto Tracking**, dependen del soporte ofrecido por la propia cámara.
-
-## 🎮 Control USB / Gamepad
-
-El mapeo incluye joystick izquierdo para Pan/Tilt, gatillos para Zoom, botones superiores para Focus, D-Pad para seleccionar presets y botones para llamar, guardar y activar Autofocus.
-
-## 🔲 Bitfocus Companion
-
-La integración HTTP permite crear botones en Companion para movimiento, parada, Zoom, Focus, Autofocus, Home, llamada de presets y guardado de presets.
-
-## 🔐 Seguridad
-
-Por defecto, el servidor escucha únicamente en:
-
-`127.0.0.1`
-
-Esto significa que la interfaz y la API solo son accesibles desde el equipo donde PTZ Control Web está instalado.
-
-La configuración de las cámaras se guarda localmente.
-
-## 🔎 PTZ Camera Controller
-
-PTZ Control Web es un controlador gratuito de cámaras PTZ basado en navegador para **OBS Studio, vMix y SPresenter**, con soporte para **VISCA over IP (UDP/TCP)**, **VISCA USB/Serial**, **ONVIF**, presets, Pan/Tilt/Zoom, enfoque, control USB/Gamepad, Auto Tracking en dispositivos compatibles e integración HTTP con **Bitfocus Companion**.
-
-**Keywords:** PTZ controller, PTZ camera controller, PTZ web controller, OBS PTZ controller, VISCA controller, VISCA over IP, ONVIF PTZ, USB PTZ controller, Bitfocus Companion PTZ, vMix PTZ, SPresenter PTZ, church livestream PTZ.
-
-## 🎥 Sobre Culto em Off
-
-**Culto em Off** es un canal creado para compartir conocimiento práctico sobre **audio, video, transmisión y tecnología para iglesias**.
-
-El contenido incluye consolas de audio en vivo, OBS Studio y streaming, cámaras y PTZ, NDI, iluminación y automatización, REAPER, Holyrics, SPresenter, redes, integración de equipos y tutoriales prácticos para equipos técnicos de iglesias.
-
-▶️ **YouTube:** https://www.youtube.com/@CultoemOff
-
----
-
-**PTZ Control Web — by Culto em Off**
-
-Creado por **Jonas — Brasil 🇧🇷**
+[cultoemoff.com.br](https://www.cultoemoff.com.br) · [Curso de OBS Studio](https://cultoemoff.com.br/formacoes/culto-ao-vivo-com-excelencia) · [YouTube](https://www.youtube.com/@CultoemOff) · [Instagram](https://www.instagram.com/cultoemoff/)
